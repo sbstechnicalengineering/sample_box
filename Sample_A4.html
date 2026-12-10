@@ -24,6 +24,14 @@ body.presenter-mode .spec-clauses .clause-row .photo-card{max-width:100%}
 body.presenter-mode .t8-stage .anno-legend li{font-size:1.2rem;line-height:1.4;padding:14px 14px 14px 54px}body.presenter-mode .t8-stage .anno-legend li::before{top:14px}
 @media (max-width:700px){.t8-stage .anno-legend{grid-template-columns:1fr}}
 .landing-desc{font-size:clamp(1.05rem,2.35vw,2rem)}
+
+/* Topic index + topic name moved up for more content space */
+body.presenter-mode .view.active .detail .back-btn{top:10px !important}
+body.presenter-mode .view.active .detail .eyebrow{top:16px !important}
+body.presenter-mode .view.active .detail:not(.pm-step-notitle){padding-top:calc(72px / var(--pmz, 1)) !important}
+body.presenter-mode .view.active .detail.pm-top{padding-top:calc(56px / var(--pmz, 1)) !important}
+body.presenter-mode .view.active .detail.pm-title-pic{padding-top:calc(50px / var(--pmz, 1)) !important}
+body.presenter-mode .view.active .detail.pm-step-notitle{padding-top:60px !important}
 </style>
 </head>
 <body class="presenter-mode">
@@ -1560,15 +1568,34 @@ else if((k==='y' || (k==='z' && e.shiftKey)) && redoStack.length){ e.preventDefa
 });
 render();
 })();
-/* ---------- Inspection template pins: click a number to see its DIN 912 source ---------- */
+/* ---------- Inspection template pins: hover (or keyboard focus) a number to see its note ---------- */
 (function(){
+function setOpen(n,on){
+document.querySelectorAll('.pin,.pin-bubble').forEach(function(x){ x.classList.remove('open'); });
+if(on){ document.querySelectorAll('[data-n="'+n+'"]').forEach(function(x){ x.classList.add('open'); }); }
+}
+var canHover=window.matchMedia && window.matchMedia('(hover:hover)').matches;
+document.addEventListener('mouseover',function(e){
+var p=e.target.closest&&e.target.closest('.pin'); if(p){ setOpen(p.getAttribute('data-n'),true); }
+});
+document.addEventListener('mouseout',function(e){
+var p=e.target.closest&&e.target.closest('.pin'); if(!p){ return; }
+var to=e.relatedTarget; if(to && p.contains(to)){ return; }
+setOpen(p.getAttribute('data-n'),false);
+});
+document.addEventListener('focusin',function(e){
+var p=e.target.closest&&e.target.closest('.pin'); if(p){ setOpen(p.getAttribute('data-n'),true); }
+});
+document.addEventListener('focusout',function(e){
+var p=e.target.closest&&e.target.closest('.pin'); if(p){ setOpen(p.getAttribute('data-n'),false); }
+});
+/* touch screens have no hover, so a tap still opens the note there */
 document.addEventListener('click',function(e){
+if(canHover){ return; }
 var p=e.target.closest&&e.target.closest('.pin'); if(!p){ return; }
 var n=p.getAttribute('data-n'), was=p.classList.contains('open');
-document.querySelectorAll('.pin,.pin-bubble').forEach(function(x){ x.classList.remove('open'); });
-if(!was){ document.querySelectorAll('[data-n="'+n+'"]').forEach(function(x){ x.classList.add('open'); }); }
+setOpen(n,!was);
 });
-var first=document.querySelectorAll('[data-n="1"]'); first.forEach(function(x){ x.classList.add('open'); });
 })();
 /* ---------- Quiz pager: one question per screen (no vertical scrolling) ---------- */
 (function(){
