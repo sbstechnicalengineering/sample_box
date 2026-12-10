@@ -53,7 +53,9 @@ body.presenter-mode .view.active .detail.pm-step-notitle{padding-top:60px !impor
 .s3-btn svg{width:15px;height:15px;flex-shrink:0}
 .s3-btn:hover{border-color:var(--orange-light)}
 .s3-btn.on{background:var(--orange);border-color:var(--orange)}
-.s3-ico{padding:7px 9px}
+.s3-play{min-width:104px;justify-content:center;background:var(--orange);border-color:var(--orange)}
+.s3-play.on{background:rgba(255,255,255,.06);border-color:var(--s3-line)}
+.s3-hint{margin-left:auto;font-family:var(--font-label);font-size:.72rem;color:var(--s3-mute)}
 .s3-seg{display:inline-flex;border:1px solid var(--s3-line);border-radius:7px;overflow:hidden}
 .s3-seg button{background:transparent;border:none;border-right:1px solid var(--s3-line);color:var(--s3-txt);padding:7px 10px;font-size:.76rem;font-weight:700;line-height:1}
 .s3-seg button:last-child{border-right:none}
@@ -70,7 +72,7 @@ body.presenter-mode .detail .sim3d,body.presenter-mode .detail .sim3d *{text-ali
 body.presenter-mode .detail .sim3d .s3-status,body.presenter-mode .detail .sim3d .s3-stepno{text-align:center !important}
 body.presenter-mode .detail .sim3d .s3-blurb{max-width:none;margin:2px 0 0}
 body.presenter-mode .detail .sim3d-note{max-width:1120px;margin:4px auto 0;text-align:center !important}
-@media (max-width:700px){.s3-stage{height:320px}.s3-btn span{display:none}}
+@media (max-width:700px){.s3-stage{height:320px}.s3-hint{display:none}}
 </style>
 </head>
 <body class="presenter-mode">
@@ -392,7 +394,7 @@ body.presenter-mode .detail .sim3d-note{max-width:1120px;margin:4px auto 0;text-
 <div class="card-grid">
 <div class="card"><h3>Construction</h3><p class="teaser">In the construction of roads, bridges, buildings, etc.</p></div><div class="card"><h3>Industry</h3><p class="teaser">In the automotive, electronics, aviation and home appliance industries.</p></div><div class="card"><h3>Electric Power Operation</h3><p class="teaser">In dead-end points, bridges and suspension supports.</p></div><div class="card"><h3>Protection</h3><p class="teaser">To protect cables from damage and prevent tripping hazards.</p></div><div class="card"><h3>Installation</h3><p class="teaser">To secure and facilitate the installation of wiring, cabling, conduits, pipes and fiber optics.</p></div></div>
 <div class="section-bar" style="margin-top:8px;"><span class="dot"></span><span class="lbl">3D Usage Simulator</span></div>
-<div class="sim3d-wrap"><div class="sim3d" data-sim="D1"><div class="s3-nogl">Loading the 3D simulator&hellip;</div></div><p class="sim3d-note">Parts are modeled from the catalog dimensions in this module; motion and surrounding hardware are simplified for teaching. Use Section view to see inside, the zoom buttons to get closer, and Rotate (or drag) to turn the model.</p></div>
+<div class="sim3d-wrap"><div class="sim3d" data-sim="D1"><div class="s3-nogl">Loading the 3D simulator&hellip;</div></div><p class="sim3d-note">Parts are modeled from the catalog dimensions in this module; motion and surrounding hardware are simplified for teaching. Drag to rotate, scroll to zoom, right-drag to pan, double-click to reset the view.</p></div>
 
 <div class="section-bar" style="margin-top:8px;"><span class="dot"></span><span class="lbl">Clamps in the Field</span></div><div class="gallery-hint">Click any image to enlarge. Reference photos only.</div>
 <div class="photo-grid">
@@ -1822,6 +1824,7 @@ var ICON = {
   section:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v8h8"/></svg>',
   zin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/><line x1="7.5" y1="10.5" x2="13.5" y2="10.5"/><line x1="10.5" y1="7.5" x2="10.5" y2="13.5"/></svg>',
   zout:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/><line x1="7.5" y1="10.5" x2="13.5" y2="10.5"/></svg>',
+  replay:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><polyline points="4,4 4,9 9,9"/></svg>',
   rotate:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-3-6.2"/><polyline points="20,3 20,8 15,8"/></svg>'
 };
 var SPEEDS = [0.5, 1, 1.5, 2];
@@ -1840,19 +1843,16 @@ function Sim(root, def){
     '<div class="s3-stage"><canvas aria-label="3D view"></canvas><div class="s3-labels"></div><div class="s3-readout"></div><div class="s3-status"></div><div class="s3-loading">Loading 3D&hellip;</div></div>' +
     '<div class="s3-prog" aria-hidden="true"><i></i></div>' +
     '<div class="s3-ctrl">' +
-      '<div class="s3-grp"><button type="button" class="s3-btn s3-pri" data-k="play">' + ICON.play + '<span>Play</span></button>' +
-      '<button type="button" class="s3-btn" data-k="pause">' + ICON.pause + '<span>Pause</span></button></div>' +
+      '<div class="s3-grp"><button type="button" class="s3-btn s3-play" data-k="toggle" aria-label="Play">' + ICON.play + '<span>Play</span></button></div>' +
       '<div class="s3-grp"><span class="s3-lab">Speed</span><div class="s3-seg">' + SPEEDS.map(function(v){ return '<button type="button" data-speed="' + v + '"' + (v === 1 ? ' class="on"' : '') + '>' + v + '&times;</button>'; }).join('') + '</div></div>' +
       '<div class="s3-grp"><button type="button" class="s3-btn" data-k="section">' + ICON.section + '<span>Section view</span></button></div>' +
-      '<div class="s3-grp"><button type="button" class="s3-btn s3-ico" data-k="zout" aria-label="Zoom out" title="Zoom out">' + ICON.zout + '</button>' +
-      '<button type="button" class="s3-btn s3-ico" data-k="zin" aria-label="Zoom in" title="Zoom in">' + ICON.zin + '</button></div>' +
-      '<div class="s3-grp"><button type="button" class="s3-btn" data-k="rotate">' + ICON.rotate + '<span>Rotate</span></button></div>' +
+      '<div class="s3-hint">Drag to rotate &middot; Scroll to zoom &middot; Right-drag to pan</div>' +
     '</div>' +
     '<div class="s3-cap"><span class="s3-stepno">1</span><div><b class="s3-steplbl"></b><p class="s3-steptxt"></p></div></div>';
   function $(q){ return root.querySelector(q); }
   this.el = { stage:$('.s3-stage'), canvas:$('canvas'), labels:$('.s3-labels'), readout:$('.s3-readout'), status:$('.s3-status'),
     loading:$('.s3-loading'), prog:$('.s3-prog i'), stepno:$('.s3-stepno'), steplbl:$('.s3-steplbl'), steptxt:$('.s3-steptxt'),
-    play:$('[data-k=play]'), pause:$('[data-k=pause]'), section:$('[data-k=section]'), rotate:$('[data-k=rotate]') };
+    toggle:$('[data-k=toggle]'), section:$('[data-k=section]') };
   root.addEventListener('keydown', function(e){
     if([' ','Enter','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','PageUp','PageDown'].indexOf(e.key) > -1){ e.stopPropagation(); }
   });
@@ -1863,24 +1863,64 @@ function Sim(root, def){
       self.speed = +b.getAttribute('data-speed');
       b.parentNode.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x === b); });
     }
-    else if(k === 'play'){ if(self.t >= self.sc.duration - 1e-3){ self.t = 0; self.lastStep = -1; } self.playing = true; }
-    else if(k === 'pause'){ self.playing = false; }
+    else if(k === 'toggle'){
+      if(self.playing){ self.playing = false; }
+      else { if(self.t >= self.sc.duration - 1e-3){ self.t = 0; self.lastStep = -1; } self.playing = true; }
+    }
     else if(k === 'section'){ self.setSection(!self.section); }
-    else if(k === 'zin'){ self.zoomTo(self.radT / 1.3); }
-    else if(k === 'zout'){ self.zoomTo(self.radT * 1.3); }
-    else if(k === 'rotate'){ self.rotating = !self.rotating; }
     self.syncUI(); self.dirty = true; self.kick();
   });
-  /* drag on the model also rotates it */
-  var cv = this.el.canvas;
-  cv.addEventListener('pointerdown', function(e){ if(!self.sc){ return; } self.drag = {x:e.clientX, y:e.clientY}; try{ cv.setPointerCapture(e.pointerId); }catch(err){} });
-  cv.addEventListener('pointermove', function(e){
-    if(!self.drag){ return; }
-    var dx = e.clientX - self.drag.x, dy = e.clientY - self.drag.y; self.drag = {x:e.clientX, y:e.clientY};
-    self.theta -= dx * 0.008; self.phi = clamp(self.phi - dy * 0.006, 0.12, 1.5); self.kick();
+  /* standard 3D viewer input: left-drag rotates, wheel / pinch zooms, right-drag / shift-drag / two fingers pan */
+  var cv = this.el.canvas, ptrs = {};
+  this.vel = {th:0, ph:0};
+  cv.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+  cv.addEventListener('pointerdown', function(e){
+    if(!self.sc){ return; }
+    ptrs[e.pointerId] = {x:e.clientX, y:e.clientY};
+    var n = Object.keys(ptrs).length;
+    self.drag = {mode: n > 1 ? 'pinch' : ((e.button === 2 || e.shiftKey) ? 'pan' : 'rot'), dist:0};
+    if(n > 1){ var p = Object.keys(ptrs).map(function(k){ return ptrs[k]; }); self.drag.dist = Math.hypot(p[0].x-p[1].x, p[0].y-p[1].y); self.drag.cx = (p[0].x+p[1].x)/2; self.drag.cy = (p[0].y+p[1].y)/2; }
+    self.vel.th = self.vel.ph = 0;
+    try{ cv.setPointerCapture(e.pointerId); }catch(err){}
+    self.kick();
   });
-  function endDrag(){ self.drag = null; }
-  cv.addEventListener('pointerup', endDrag); cv.addEventListener('pointercancel', endDrag);
+  cv.addEventListener('pointermove', function(e){
+    var p0 = ptrs[e.pointerId]; if(!p0 || !self.drag){ return; }
+    var dx = e.clientX - p0.x, dy = e.clientY - p0.y; ptrs[e.pointerId] = {x:e.clientX, y:e.clientY};
+    var h = self.el.stage.clientHeight || 400;
+    if(self.drag.mode === 'rot'){
+      var dth = -dx/h*2.6, dph = -dy/h*2.6;
+      self.theta += dth; self.phi = clamp(self.phi + dph, 0.08, 3.06);
+      self.vel.th = dth; self.vel.ph = dph;
+    } else if(self.drag.mode === 'pan'){
+      self.pan(dx, dy);
+    } else {
+      var p = Object.keys(ptrs).map(function(k){ return ptrs[k]; });
+      if(p.length > 1){
+        var d = Math.hypot(p[0].x-p[1].x, p[0].y-p[1].y), cx = (p[0].x+p[1].x)/2, cy = (p[0].y+p[1].y)/2;
+        if(self.drag.dist > 0){ self.zoomTo(self.radT * self.drag.dist / d, true); }
+        self.pan(cx - self.drag.cx, cy - self.drag.cy);
+        self.drag.dist = d; self.drag.cx = cx; self.drag.cy = cy;
+      }
+    }
+    self.kick();
+  });
+  function endPtr(e){
+    delete ptrs[e.pointerId];
+    var n = Object.keys(ptrs).length;
+    if(n === 0){ self.drag = null; }
+    else if(n === 1){ var k = Object.keys(ptrs)[0]; self.drag = {mode:'rot'}; self.vel.th = self.vel.ph = 0; }
+    self.kick();
+  }
+  cv.addEventListener('pointerup', endPtr); cv.addEventListener('pointercancel', endPtr);
+  cv.addEventListener('wheel', function(e){
+    if(!self.sc){ return; }
+    e.preventDefault();
+    var dy = e.deltaMode === 1 ? e.deltaY*16 : (e.deltaMode === 2 ? e.deltaY*400 : e.deltaY);
+    self.zoomTo(self.radT * Math.exp(dy * 0.0015));
+    self.kick();
+  }, {passive:false});
+  cv.addEventListener('dblclick', function(){ self.resetView(); });
   this.io = new IntersectionObserver(function(ents){
     ents.forEach(function(en){
       var vis = en.isIntersecting && en.intersectionRatio > 0.05;
@@ -1987,7 +2027,7 @@ Sim.prototype.load = function(i){
   var cp = this.sc.camera.pos; this.target.set(tg[0], tg[1], tg[2]);
   var d = new THREE.Vector3(cp[0]-tg[0], cp[1]-tg[1], cp[2]-tg[2]);
   this.rad = this.radT = d.length(); this.theta = Math.atan2(d.x, d.z); this.phi = Math.acos(clamp(d.y / this.rad, -1, 1));
-  this.minD = this.sc.minDist || this.rad*0.3; this.maxD = this.sc.maxDist || this.rad*3;
+  this.minD = Math.min(this.sc.minDist || 1e9, this.rad*0.25); this.maxD = Math.max(this.sc.maxDist || 0, this.rad*3);
   this.t = 0; this.clock = 0; this.playing = false;
   this.syncUI(); this.dirty = true; this.kick();
 };
@@ -1999,7 +2039,19 @@ Sim.prototype.setSection = function(on){
   this.el.section.classList.toggle('on', on);
   this.dirty = true;
 };
-Sim.prototype.zoomTo = function(r){ this.radT = clamp(r, this.minD, this.maxD); };
+Sim.prototype.zoomTo = function(r, instant){ this.radT = clamp(r, this.minD, this.maxD); if(instant){ this.rad = this.radT; } };
+Sim.prototype.pan = function(dx, dy){
+  var h = this.el.stage.clientHeight || 400, k = 2 * this.rad * Math.tan(this.camera.fov * Math.PI / 360) / h;
+  var right = new THREE.Vector3().setFromMatrixColumn(this.camera.matrix, 0), up = new THREE.Vector3().setFromMatrixColumn(this.camera.matrix, 1);
+  this.target.addScaledVector(right, -dx * k).addScaledVector(up, dy * k);
+};
+Sim.prototype.resetView = function(){
+  var c = this.sc.camera, tg = c.target, cp = c.pos;
+  this.target.set(tg[0], tg[1], tg[2]);
+  var d = new THREE.Vector3(cp[0]-tg[0], cp[1]-tg[1], cp[2]-tg[2]);
+  this.radT = d.length(); this.theta = Math.atan2(d.x, d.z); this.phi = Math.acos(clamp(d.y / this.radT, -1, 1));
+  this.vel.th = this.vel.ph = 0; this.kick();
+};
 
 Sim.prototype.addLabel = function(text){
   var d = document.createElement('div'); d.className = 's3-lbl hide'; d.innerHTML = text;
@@ -2020,9 +2072,13 @@ Sim.prototype.setReadout = function(lines){
 
 Sim.prototype.syncUI = function(){
   if(!this.sc){ return; }
-  this.el.play.classList.toggle('on', this.playing);
-  this.el.pause.classList.toggle('on', !this.playing && this.t > 0 && this.t < this.sc.duration - 1e-3);
-  this.el.rotate.classList.toggle('on', this.rotating);
+  var done = this.t >= this.sc.duration - 1e-3, st0 = this.playing ? 'pause' : (done ? 'replay' : 'play');
+  if(st0 !== this._tg){
+    this._tg = st0;
+    this.el.toggle.innerHTML = (st0 === 'pause' ? ICON.pause + '<span>Pause</span>' : (st0 === 'replay' ? ICON.replay + '<span>Replay</span>' : ICON.play + '<span>Play</span>'));
+    this.el.toggle.setAttribute('aria-label', st0 === 'pause' ? 'Pause' : (st0 === 'replay' ? 'Replay' : 'Play'));
+    this.el.toggle.classList.toggle('on', st0 === 'pause');
+  }
   this.el.prog.style.width = (this.t / this.sc.duration * 100).toFixed(2) + '%';
   var st = this.sc.steps, k = 0;
   for(var i=0;i<st.length;i++){ if(this.t >= st[i].t - 1e-4){ k = i; } }
@@ -2052,7 +2108,10 @@ Sim.prototype.frame = function(now, f){
     this.syncUI();
   }
   var moving = false;
-  if(this.rotating){ this.theta += dt * 0.45; moving = true; }
+  if(!this.drag && (Math.abs(this.vel.th) > 1e-4 || Math.abs(this.vel.ph) > 1e-4)){
+    this.theta += this.vel.th; this.phi = clamp(this.phi + this.vel.ph, 0.08, 3.06);
+    var dk = Math.pow(0.82, dt*60); this.vel.th *= dk; this.vel.ph *= dk; moving = true;
+  }
   if(Math.abs(this.radT - this.rad) > 0.01*this.rad){ this.rad += (this.radT - this.rad) * Math.min(1, dt*9); moving = true; }
   else { this.rad = this.radT; }
   var sp = Math.sin(this.phi);
