@@ -68,16 +68,16 @@ body.presenter-mode .detail .wu-grid .qr-legend{margin:0;max-width:none}
 body.presenter-mode .detail .wu-grid .lede{margin:0 auto}
 @media (max-width:800px){.lay-side, .wu-grid{grid-template-columns:1fr}.card-row{grid-auto-flow:row}}
 /* T6 inspection slide: fixed pixel layout; the presenter zoom scales it to fill the screen */
-.cmb{--h:451px;display:flex;flex-direction:column;align-items:center}
-.cmb-row{display:grid;grid-template-columns:250px auto auto;gap:16px;align-items:start;justify-content:center}
+.cmb{--h:min(451px,62vh);--side:clamp(150px,16vw,250px);display:flex;flex-direction:column;align-items:center;width:100%;max-width:100%;box-sizing:border-box}
+.cmb-row{display:grid;grid-template-columns:var(--side) minmax(0,0.9313fr) minmax(0,1.4833fr);gap:16px;align-items:start;justify-content:center;width:100%;max-width:calc(var(--side) + 32px + var(--h) * 2.4146);box-sizing:border-box}
 .cmb-side{position:relative}
 body.presenter-mode .detail .cmb-idle, .cmb-idle{margin:40px 0 0;font-size:1rem;line-height:1.45;color:#FFC48F;text-align:left !important}
 .cmb-idle b{color:#fff}
 .cmb:has(.pin-bubble.open) .cmb-idle{visibility:hidden}
-body.presenter-mode .cmb .photo-card, .cmb .photo-card{margin:0 !important;padding:0;width:calc(var(--h) * var(--ar)) !important;max-width:none !important;justify-self:auto !important}
+body.presenter-mode .cmb .photo-card, .cmb .photo-card{margin:0 !important;padding:0;width:100% !important;max-width:100% !important;min-width:0;justify-self:stretch !important;box-sizing:border-box}
 .cmb .pin-stage{display:block !important;width:100% !important;line-height:0;position:relative}
 body.presenter-mode .cmb .photo-card:not(.fs-photo) .pin-stage > img, .cmb .photo-card .pin-stage > img{width:100% !important;height:auto !important;max-height:none !important;max-width:none !important;aspect-ratio:auto}
-.cmb .pin-bubble{width:250px;right:calc(100% + 16px);left:auto;line-height:1.4;font-size:.92rem}
+.cmb .pin-bubble{width:var(--side);right:calc(100% + 16px);left:auto;line-height:1.4;font-size:.92rem}
 .cmb .pin{width:26px;height:26px;font-size:.8rem;line-height:1;border-width:2px;padding:0}
 body.presenter-mode .cmb .combo-note{margin-top:14px;font-size:.9rem}
 @media (max-width:1000px){.cmb-row{grid-template-columns:1fr}.cmb-side{display:none}.cmb .photo-card{width:100% !important}.cmb .pin-bubble{right:auto;left:4%;width:92%}}
