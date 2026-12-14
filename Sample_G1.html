@@ -21,6 +21,26 @@ body.presenter-mode .view.active .detail.pm-title-pic{padding-top:calc(50px / va
 body.presenter-mode .view.active .detail.pm-step-notitle{padding-top:60px !important}
 </style>
 
+<style>
+/* T3 description decoder */
+.dd{width:min(100%,1500px);margin:6px auto 0;display:flex;flex-direction:column;gap:22px}
+body.presenter-mode .detail .dd, body.presenter-mode .detail .dd *, .dd, .dd *{text-align:left !important}
+body.presenter-mode .detail .dd .dd-string{text-align:center !important}
+.dd-string{display:flex;flex-wrap:wrap;justify-content:center;gap:.3em .5em;padding:16px 22px;background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.16);border-radius:12px;font-family:var(--font-display);font-weight:800;font-size:clamp(1.2rem,2.3vw,2.2rem);line-height:1.15;letter-spacing:.02em;color:#fff}
+.dd-tok{position:relative;padding:.02em .18em .1em;border-radius:6px;border-bottom:4px solid var(--c);cursor:default;transition:background .15s ease, color .15s ease}
+.dd-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.dd-tile{position:relative;display:flex;flex-direction:column;gap:6px;padding:16px 14px 16px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.16);border-top:5px solid var(--c);border-radius:10px;flex:0 0 calc(25% - 9px);min-width:0;outline:none;transition:transform .15s ease, background .15s ease, box-shadow .15s ease}
+.dd-num{position:absolute;top:10px;right:12px;font:700 .72rem/1 var(--font-label);color:rgba(255,255,255,.35)}
+.dd-code{font-family:var(--font-display);font-weight:800;font-size:clamp(1.05rem,1.4vw,1.4rem);line-height:1.05;color:var(--c);padding-right:16px;white-space:nowrap}
+.dd-k{font:700 .7rem/1.2 var(--font-label);letter-spacing:.12em;text-transform:uppercase;color:#B9C6D3}
+.dd-v{font-family:var(--font-body);font-size:clamp(.8rem,1vw,.95rem);line-height:1.45;color:#D8E0E9}
+body.presenter-mode .detail .dd .dd-hint, .dd .dd-hint{text-align:center !important;font-size:.82rem;color:#8FA3B8}
+.dd.has-hot .dd-tok, .dd.has-hot .dd-tile{opacity:.45}
+.dd .dd-tok.hot{opacity:1;background:var(--c);color:#12243a}
+.dd .dd-tile.hot{opacity:1;background:color-mix(in srgb, var(--c) 16%, rgba(255,255,255,.06));transform:translateY(-3px);box-shadow:0 10px 24px -10px rgba(0,0,0,.6), 0 0 0 1.5px var(--c)}
+@media (max-width:640px){.dd-tile{flex:0 0 calc(50% - 6px)}.dd-string{font-size:1.15rem}}
+@media (prefers-reduced-motion: reduce){.dd-tile, .dd-tok{transition:none}.dd .dd-tile.hot{transform:none}}
+</style>
 </head>
 <body class="presenter-mode">
 <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
@@ -305,11 +325,8 @@ body.presenter-mode .view.active .detail.pm-step-notitle{padding-top:60px !impor
 <div class="spec-grid"><div class="spec-item"><span class="sk">Measurement System</span><span class="sv">Inch (English)</span></div><div class="spec-item"><span class="sk">Standard / Type</span><span class="sv">Catalog Part</span></div><div class="spec-item"><span class="sk">Category</span><span class="sv">Flat Washers</span></div><div class="spec-item"><span class="sk">Material</span><span class="sv">Rubber</span></div><div class="spec-item"><span class="sk">Grade</span><span class="sv">Rubber</span></div><div class="spec-item"><span class="sk">Finish</span><span class="sv">Black</span></div><div class="spec-item"><span class="sk">For Screw Size</span><span class="sv">7/32 in</span></div><div class="spec-item"><span class="sk">Outer Diameter (OD)</span><span class="sv">0.625 in</span></div><div class="spec-item"><span class="sk">Inner Diameter (ID)</span><span class="sv">0.218 in</span></div><div class="spec-item"><span class="sk">Thickness</span><span class="sv">0.093 in</span></div></div>
 </div>
 <div class="section-bar" style="margin-top:8px;"><span class="dot"></span><span class="lbl">The Three Dimensions</span></div>
-<div class="flow-row" style="gap:14px;">
-<div class="flow-step"><div class="flow-num">1</div><h3>Inner Diameter (ID)</h3><p class="flow-code">7/32 in</p><p class="teaser">The hole through the middle. A washer&#39;s ID is always larger than the major diameter of the mating screw or bolt, so there is no interference on assembly.</p></div>
-<div class="flow-step"><div class="flow-num">2</div><h3>Outer Diameter (OD)</h3><p class="flow-code">5/8 in</p><p class="teaser">The overall width of the washer, edge to edge.</p></div>
-<div class="flow-step"><div class="flow-num">3</div><h3>Thickness</h3><p class="flow-code">3/32 in</p><p class="teaser">How thick the washer is. Together with ID and OD, this fully defines the part.</p></div>
-</div>
+<div class="dd" role="group" aria-label="The description 7/32 X 5/8 X 3/32 FLAT WASHER RUBBER, broken into its 5 parts"><div class="dd-string" aria-hidden="true"><span class="dd-tok" data-i="0" style="--c:#F0913A">7/32</span><span class="dd-tok" data-i="1" style="--c:#F2C14E">X 5/8</span><span class="dd-tok" data-i="2" style="--c:#7BC47F">X 3/32</span><span class="dd-tok" data-i="3" style="--c:#4FB3BF">FLAT WASHER</span><span class="dd-tok" data-i="4" style="--c:#6FA8DC">RUBBER</span></div><div class="dd-grid"><div class="dd-tile" data-i="0" tabindex="0" style="--c:#F0913A"><span class="dd-num">1</span><span class="dd-code">7/32</span><span class="dd-k">Inner Diameter</span><span class="dd-v">The hole through the middle, 0.218 in &mdash; always a little larger than the screw, so it assembles freely.</span></div><div class="dd-tile" data-i="1" tabindex="0" style="--c:#F2C14E"><span class="dd-num">2</span><span class="dd-code">X 5/8</span><span class="dd-k">Outer Diameter</span><span class="dd-v">The overall width, edge to edge: 0.625 in.</span></div><div class="dd-tile" data-i="2" tabindex="0" style="--c:#7BC47F"><span class="dd-num">3</span><span class="dd-code">X 3/32</span><span class="dd-k">Thickness</span><span class="dd-v">0.093 in thick. With ID and OD, this fully defines the part.</span></div><div class="dd-tile" data-i="3" tabindex="0" style="--c:#4FB3BF"><span class="dd-num">4</span><span class="dd-code">FLAT WASHER</span><span class="dd-k">Part Type</span><span class="dd-v">A plain flat washer &mdash; catalogued under Flat Washers.</span></div><div class="dd-tile" data-i="4" tabindex="0" style="--c:#6FA8DC"><span class="dd-num">5</span><span class="dd-code">RUBBER</span><span class="dd-k">Material</span><span class="dd-v">Black rubber (SBR, per the extended description).</span></div></div><div class="dd-hint">Hover a tile, or a piece of the description, to match them up.</div></div>
+
 <p class="lede">Fractions in the description mean the part follows the inch (English) system. See what the washer is for in <button class="inline-link" data-sbs-action="nav" data-target="t4">Topic T4, Flat Washers</button>.</p>
 </div>
 <div class="prevnext"><button class="nav-link prev" data-sbs-action="nav" data-target="t2"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15,6 8,12 15,18"/></svg><span class="navtext"><span class="k">Previous</span><span class="navtitle">Part Number Decoder</span></span></button><button class="nav-link next" data-sbs-action="nav" data-target="t4"><span class="navtext" style="text-align:right;"><span class="k">Next</span><span class="navtitle">Flat Washers</span></span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,6 16,12 9,18"/></svg></button></div>
@@ -364,15 +381,8 @@ body.presenter-mode .view.active .detail.pm-step-notitle{padding-top:60px !impor
 </div>
 <div class="card card-corner" style="border-color:var(--orange);"><h3>SBR vs. Natural Rubber</h3><p class="teaser">SBR shares most of the same characteristics as natural rubber, but it is manufactured from petroleum byproducts rather than latex.</p></div>
 <div class="section-bar" style="margin-top:8px;"><span class="dot"></span><span class="lbl">Reading the Extended Description</span></div>
-<div class="qr-merged">
-<div class="qr-segment-string">BLACK SBR DURO 70-75 API# 2734</div>
-<ul class="checklist qr-legend">
-<li><span class="qr-bullet"></span><span class="qr-code">BLACK</span><span class="qr-text"><b>Color.</b> A very common attribute for rubber parts.</span></li>
-<li><span class="qr-bullet"></span><span class="qr-code">SBR</span><span class="qr-text"><b>Rubber type.</b> Styrene butadiene rubber, a general-purpose synthetic rubber.</span></li>
-<li><span class="qr-bullet"></span><span class="qr-code">DURO 70-75</span><span class="qr-text"><b>Hardness.</b> The durometer range, covered in the next topic.</span></li>
-<li><span class="qr-bullet"></span><span class="qr-code">API# 2734</span><span class="qr-text"><b>Supplier part number.</b> Accurate Products&#39; own number for this washer.</span></li>
-</ul>
-</div>
+<div class="dd" role="group" aria-label="The description BLACK SBR DURO 70-75 API# 2734, broken into its 4 parts"><div class="dd-string" aria-hidden="true"><span class="dd-tok" data-i="0" style="--c:#F0913A">BLACK</span><span class="dd-tok" data-i="1" style="--c:#F2C14E">SBR</span><span class="dd-tok" data-i="2" style="--c:#7BC47F">DURO 70-75</span><span class="dd-tok" data-i="3" style="--c:#4FB3BF">API# 2734</span></div><div class="dd-grid"><div class="dd-tile" data-i="0" tabindex="0" style="--c:#F0913A"><span class="dd-num">1</span><span class="dd-code">BLACK</span><span class="dd-k">Color</span><span class="dd-v">A very common attribute for rubber parts.</span></div><div class="dd-tile" data-i="1" tabindex="0" style="--c:#F2C14E"><span class="dd-num">2</span><span class="dd-code">SBR</span><span class="dd-k">Rubber Type</span><span class="dd-v">Styrene butadiene rubber, a general-purpose synthetic rubber.</span></div><div class="dd-tile" data-i="2" tabindex="0" style="--c:#7BC47F"><span class="dd-num">3</span><span class="dd-code">DURO 70-75</span><span class="dd-k">Hardness</span><span class="dd-v">The durometer range, covered in the next topic.</span></div><div class="dd-tile" data-i="3" tabindex="0" style="--c:#4FB3BF"><span class="dd-num">4</span><span class="dd-code">API# 2734</span><span class="dd-k">Supplier Part #</span><span class="dd-v">Accurate Products&rsquo; own number for this washer.</span></div></div><div class="dd-hint">Hover a tile, or a piece of the description, to match them up.</div></div>
+
 <p class="lede">That &ldquo;DURO&rdquo; value is a hardness reading. See <button class="inline-link" data-sbs-action="nav" data-target="t6">Topic T6, Hardness</button>.</p>
 </div>
 <div class="prevnext"><button class="nav-link prev" data-sbs-action="nav" data-target="t4"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15,6 8,12 15,18"/></svg><span class="navtext"><span class="k">Previous</span><span class="navtitle">Flat Washers</span></span></button><button class="nav-link next" data-sbs-action="nav" data-target="t6"><span class="navtext" style="text-align:right;"><span class="k">Next</span><span class="navtitle">Hardness</span></span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,6 16,12 9,18"/></svg></button></div>
@@ -1666,6 +1676,13 @@ document.addEventListener('click',pmFitSoon);
 document.addEventListener('change',pmFitSoon);
 document.addEventListener('load',pmFitSoon,true);
 showView(location.hash.replace('#','') || 'hero');
+</script>
+<script>
+(function(){document.querySelectorAll('.dd').forEach(function(dd){
+function set(i){dd.classList.toggle('has-hot', i!==null);dd.querySelectorAll('[data-i]').forEach(function(el){el.classList.toggle('hot', i!==null && el.getAttribute('data-i')===i);});}
+dd.querySelectorAll('[data-i]').forEach(function(el){var i=el.getAttribute('data-i');
+el.addEventListener('mouseenter',function(){set(i);});el.addEventListener('mouseleave',function(){set(null);});
+el.addEventListener('focus',function(){set(i);});el.addEventListener('blur',function(){set(null);});});});})();
 </script>
 </body>
 </html>
