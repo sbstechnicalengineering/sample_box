@@ -74,6 +74,26 @@ body.presenter-mode .detail .sim3d .s3-blurb{max-width:none;margin:2px 0 0}
 body.presenter-mode .detail .sim3d-note{max-width:1120px;margin:4px auto 0;text-align:center !important}
 @media (max-width:700px){.s3-stage{height:320px}.s3-hint{display:none}}
 </style>
+<style>
+/* T3 description decoder */
+.dd{width:min(100%,1500px);margin:6px auto 0;display:flex;flex-direction:column;gap:22px}
+body.presenter-mode .detail .dd, body.presenter-mode .detail .dd *, .dd, .dd *{text-align:left !important}
+body.presenter-mode .detail .dd .dd-string{text-align:center !important}
+.dd-string{display:flex;flex-wrap:wrap;justify-content:center;gap:.3em .5em;padding:16px 22px;background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.16);border-radius:12px;font-family:var(--font-display);font-weight:800;font-size:clamp(1.2rem,2.3vw,2.2rem);line-height:1.15;letter-spacing:.02em;color:#fff}
+.dd-tok{position:relative;padding:.02em .18em .1em;border-radius:6px;border-bottom:4px solid var(--c);cursor:default;transition:background .15s ease, color .15s ease}
+.dd-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.dd-tile{position:relative;display:flex;flex-direction:column;gap:6px;padding:16px 14px 16px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.16);border-top:5px solid var(--c);border-radius:10px;flex:0 0 calc(25% - 9px);min-width:0;outline:none;transition:transform .15s ease, background .15s ease, box-shadow .15s ease}
+.dd-num{position:absolute;top:10px;right:12px;font:700 .72rem/1 var(--font-label);color:rgba(255,255,255,.35)}
+.dd-code{font-family:var(--font-display);font-weight:800;font-size:clamp(1.05rem,1.4vw,1.4rem);line-height:1.05;color:var(--c);padding-right:16px;white-space:nowrap}
+.dd-k{font:700 .7rem/1.2 var(--font-label);letter-spacing:.12em;text-transform:uppercase;color:#B9C6D3}
+.dd-v{font-family:var(--font-body);font-size:clamp(.8rem,1vw,.95rem);line-height:1.45;color:#D8E0E9}
+body.presenter-mode .detail .dd .dd-hint, .dd .dd-hint{text-align:center !important;font-size:.82rem;color:#8FA3B8}
+.dd.has-hot .dd-tok, .dd.has-hot .dd-tile{opacity:.45}
+.dd .dd-tok.hot{opacity:1;background:var(--c);color:#12243a}
+.dd .dd-tile.hot{opacity:1;background:color-mix(in srgb, var(--c) 16%, rgba(255,255,255,.06));transform:translateY(-3px);box-shadow:0 10px 24px -10px rgba(0,0,0,.6), 0 0 0 1.5px var(--c)}
+@media (max-width:640px){.dd-tile{flex:0 0 calc(50% - 6px)}.dd-string{font-size:1.15rem}}
+@media (prefers-reduced-motion: reduce){.dd-tile, .dd-tok{transition:none}.dd .dd-tile.hot{transform:none}}
+</style>
 </head>
 <body class="presenter-mode">
 <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
@@ -318,6 +338,9 @@ body.presenter-mode .detail .sim3d-note{max-width:1120px;margin:4px auto 0;text-
 <p class="eyebrow">Topic T3 &middot; On the SBS Website</p>
 <div class="topic-head-row"><h2>From Search Box to 3D Model</h2></div>
 <p class="lede">Every SBS item can be found on the SBS e-catalog. Type the part number, and the site takes you to the item.</p>
+<div class="section-bar" style="margin-top:8px;"><span class="dot"></span><span class="lbl">Reading the Description</span></div>
+<div class="dd" role="group" aria-label="The description .079-.236 PINE-TREE CLIP NYLON, broken into its 4 parts"><div class="dd-string" aria-hidden="true"><span class="dd-tok" data-i="0" style="--c:#F0913A">.079-.236</span><span class="dd-tok" data-i="1" style="--c:#F2C14E">PINE-TREE</span><span class="dd-tok" data-i="2" style="--c:#7BC47F">CLIP</span><span class="dd-tok" data-i="3" style="--c:#4FB3BF">NYLON</span></div><div class="dd-grid"><div class="dd-tile" data-i="0" tabindex="0" style="--c:#F0913A"><span class="dd-num">1</span><span class="dd-code">.079-.236</span><span class="dd-k">Panel Range</span><span class="dd-v">Grips panels from 0.079 in to 0.236 in thick (inch). Fits a 0.236 in hole.</span></div><div class="dd-tile" data-i="1" tabindex="0" style="--c:#F2C14E"><span class="dd-num">2</span><span class="dd-code">PINE-TREE</span><span class="dd-k">Style</span><span class="dd-v">Pine-tree shank: rows of flexible fins that fold to push in, then spread to hold.</span></div><div class="dd-tile" data-i="2" tabindex="0" style="--c:#7BC47F"><span class="dd-num">3</span><span class="dd-code">CLIP</span><span class="dd-k">Part Type</span><span class="dd-v">A push-in clip &mdash; no tools, no threads.</span></div><div class="dd-tile" data-i="3" tabindex="0" style="--c:#4FB3BF"><span class="dd-num">4</span><span class="dd-code">NYLON</span><span class="dd-k">Material</span><span class="dd-v">Nylon 6/6.</span></div></div><div class="dd-hint">Hover a tile, or a piece of the description, to match them up.</div></div>
+
 <div class="section-bar" style="margin-top:8px;"><span class="dot"></span><span class="lbl">The SBS E-Catalog</span></div>
 <div class="gallery-hint">Click the screenshot to enlarge.</div>
 <div class="split-row split-mill">
@@ -2401,6 +2424,13 @@ SBS3D.register('D4', {
   ]
 });
 })();
+</script>
+<script>
+(function(){document.querySelectorAll('.dd').forEach(function(dd){
+function set(i){dd.classList.toggle('has-hot', i!==null);dd.querySelectorAll('[data-i]').forEach(function(el){el.classList.toggle('hot', i!==null && el.getAttribute('data-i')===i);});}
+dd.querySelectorAll('[data-i]').forEach(function(el){var i=el.getAttribute('data-i');
+el.addEventListener('mouseenter',function(){set(i);});el.addEventListener('mouseleave',function(){set(null);});
+el.addEventListener('focus',function(){set(i);});el.addEventListener('blur',function(){set(null);});});});})();
 </script>
 </body>
 </html>

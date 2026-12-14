@@ -85,6 +85,26 @@ body.presenter-mode .detail .sim3d .s3-blurb{max-width:none;margin:2px 0 0}
 body.presenter-mode .detail .sim3d-note{max-width:1120px;margin:4px auto 0;text-align:center !important}
 @media (max-width:700px){.s3-stage{height:320px}.s3-hint{display:none}}
 </style>
+<style>
+/* T3 description decoder */
+.dd{width:min(100%,1500px);margin:6px auto 0;display:flex;flex-direction:column;gap:22px}
+body.presenter-mode .detail .dd, body.presenter-mode .detail .dd *, .dd, .dd *{text-align:left !important}
+body.presenter-mode .detail .dd .dd-string{text-align:center !important}
+.dd-string{display:flex;flex-wrap:wrap;justify-content:center;gap:.3em .5em;padding:16px 22px;background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.16);border-radius:12px;font-family:var(--font-display);font-weight:800;font-size:clamp(1.2rem,2.3vw,2.2rem);line-height:1.15;letter-spacing:.02em;color:#fff}
+.dd-tok{position:relative;padding:.02em .18em .1em;border-radius:6px;border-bottom:4px solid var(--c);cursor:default;transition:background .15s ease, color .15s ease}
+.dd-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.dd-tile{position:relative;display:flex;flex-direction:column;gap:6px;padding:16px 14px 16px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.16);border-top:5px solid var(--c);border-radius:10px;flex:0 0 calc(25% - 9px);min-width:0;outline:none;transition:transform .15s ease, background .15s ease, box-shadow .15s ease}
+.dd-num{position:absolute;top:10px;right:12px;font:700 .72rem/1 var(--font-label);color:rgba(255,255,255,.35)}
+.dd-code{font-family:var(--font-display);font-weight:800;font-size:clamp(1.05rem,1.4vw,1.4rem);line-height:1.05;color:var(--c);padding-right:16px;white-space:nowrap}
+.dd-k{font:700 .7rem/1.2 var(--font-label);letter-spacing:.12em;text-transform:uppercase;color:#B9C6D3}
+.dd-v{font-family:var(--font-body);font-size:clamp(.8rem,1vw,.95rem);line-height:1.45;color:#D8E0E9}
+body.presenter-mode .detail .dd .dd-hint, .dd .dd-hint{text-align:center !important;font-size:.82rem;color:#8FA3B8}
+.dd.has-hot .dd-tok, .dd.has-hot .dd-tile{opacity:.45}
+.dd .dd-tok.hot{opacity:1;background:var(--c);color:#12243a}
+.dd .dd-tile.hot{opacity:1;background:color-mix(in srgb, var(--c) 16%, rgba(255,255,255,.06));transform:translateY(-3px);box-shadow:0 10px 24px -10px rgba(0,0,0,.6), 0 0 0 1.5px var(--c)}
+@media (max-width:640px){.dd-tile{flex:0 0 calc(50% - 6px)}.dd-string{font-size:1.15rem}}
+@media (prefers-reduced-motion: reduce){.dd-tile, .dd-tok{transition:none}.dd .dd-tile.hot{transform:none}}
+</style>
 </head>
 <body class="presenter-mode">
 <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
@@ -382,6 +402,9 @@ body.presenter-mode .detail .sim3d-note{max-width:1120px;margin:4px auto 0;text-
 <p class="eyebrow">Topic T3 &middot; Standard &amp; Specification</p>
 <div class="topic-head-row"><h2>The Full Item Specification</h2></div>
 <p class="lede">DIN 471 retaining rings for shafts, in one reference table.</p>
+<div class="section-bar" style="margin-top:8px;"><span class="dot"></span><span class="lbl">Reading the Description</span></div>
+<div class="dd" role="group" aria-label="The description M19 RETAIN RING (SHAFTS) DIN 471 PLAIN, broken into its 5 parts"><div class="dd-string" aria-hidden="true"><span class="dd-tok" data-i="0" style="--c:#F0913A">M19</span><span class="dd-tok" data-i="1" style="--c:#F2C14E">RETAIN RING</span><span class="dd-tok" data-i="2" style="--c:#7BC47F">(SHAFTS)</span><span class="dd-tok" data-i="3" style="--c:#4FB3BF">DIN 471</span><span class="dd-tok" data-i="4" style="--c:#6FA8DC">PLAIN</span></div><div class="dd-grid"><div class="dd-tile" data-i="0" tabindex="0" style="--c:#F0913A"><span class="dd-num">1</span><span class="dd-code">M19</span><span class="dd-k">Size</span><span class="dd-v">Fits a 19 mm shaft (metric).</span></div><div class="dd-tile" data-i="1" tabindex="0" style="--c:#F2C14E"><span class="dd-num">2</span><span class="dd-code">RETAIN RING</span><span class="dd-k">Part Type</span><span class="dd-v">Retaining ring &mdash; snaps into a groove to stop a part sliding along the shaft.</span></div><div class="dd-tile" data-i="2" tabindex="0" style="--c:#7BC47F"><span class="dd-num">3</span><span class="dd-code">(SHAFTS)</span><span class="dd-k">Ring Type</span><span class="dd-v">External ring: it goes on the outside of a shaft, not inside a bore.</span></div><div class="dd-tile" data-i="3" tabindex="0" style="--c:#4FB3BF"><span class="dd-num">4</span><span class="dd-code">DIN 471</span><span class="dd-k">Standard</span><span class="dd-v">DIN 471 &mdash; retaining rings for shafts.</span></div><div class="dd-tile" data-i="4" tabindex="0" style="--c:#6FA8DC"><span class="dd-num">5</span><span class="dd-code">PLAIN</span><span class="dd-k">Finish</span><span class="dd-v">Plain spring steel, no plating or coating.</span></div></div><div class="dd-hint">Hover a tile, or a piece of the description, to match them up.</div></div>
+
 <div class="section-bar" style="margin-top:8px;"><span class="dot"></span><span class="lbl">Full Specification</span></div>
 <div class="spec-combo">
 <style>.spec-combo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:center}.spec-combo .spec-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:7px 10px !important;margin:0}.spec-combo .photo-card img{max-height:none !important}@media (max-width:800px){.spec-combo{grid-template-columns:1fr}}
@@ -2735,6 +2758,13 @@ SBS3D.register('B3', {
   ]
 });
 })();
+</script>
+<script>
+(function(){document.querySelectorAll('.dd').forEach(function(dd){
+function set(i){dd.classList.toggle('has-hot', i!==null);dd.querySelectorAll('[data-i]').forEach(function(el){el.classList.toggle('hot', i!==null && el.getAttribute('data-i')===i);});}
+dd.querySelectorAll('[data-i]').forEach(function(el){var i=el.getAttribute('data-i');
+el.addEventListener('mouseenter',function(){set(i);});el.addEventListener('mouseleave',function(){set(null);});
+el.addEventListener('focus',function(){set(i);});el.addEventListener('blur',function(){set(null);});});});})();
 </script>
 </body>
 </html>
