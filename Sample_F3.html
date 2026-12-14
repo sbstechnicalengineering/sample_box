@@ -21,6 +21,26 @@ body.presenter-mode .view.active .detail.pm-top{padding-top:calc(56px / var(--pm
 body.presenter-mode .view.active .detail.pm-title-pic{padding-top:calc(50px / var(--pmz, 1)) !important}
 body.presenter-mode .view.active .detail.pm-step-notitle{padding-top:60px !important}
 </style>
+<style>
+/* T3 description decoder */
+.dd{width:min(100%,1500px);margin:6px auto 0;display:flex;flex-direction:column;gap:22px}
+body.presenter-mode .detail .dd, body.presenter-mode .detail .dd *, .dd, .dd *{text-align:left !important}
+body.presenter-mode .detail .dd .dd-string{text-align:center !important}
+.dd-string{display:flex;flex-wrap:wrap;justify-content:center;gap:.3em .5em;padding:16px 22px;background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.16);border-radius:12px;font-family:var(--font-display);font-weight:800;font-size:clamp(1.2rem,2.3vw,2.2rem);line-height:1.15;letter-spacing:.02em;color:#fff}
+.dd-tok{position:relative;padding:.02em .18em .1em;border-radius:6px;border-bottom:4px solid var(--c);cursor:default;transition:background .15s ease, color .15s ease}
+.dd-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.dd-tile{position:relative;display:flex;flex-direction:column;gap:6px;padding:16px 14px 16px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.16);border-top:5px solid var(--c);border-radius:10px;flex:0 0 calc(25% - 9px);min-width:0;outline:none;transition:transform .15s ease, background .15s ease, box-shadow .15s ease}
+.dd-num{position:absolute;top:10px;right:12px;font:700 .72rem/1 var(--font-label);color:rgba(255,255,255,.35)}
+.dd-code{font-family:var(--font-display);font-weight:800;font-size:clamp(1.05rem,1.4vw,1.4rem);line-height:1.05;color:var(--c);padding-right:16px;white-space:nowrap}
+.dd-k{font:700 .7rem/1.2 var(--font-label);letter-spacing:.12em;text-transform:uppercase;color:#B9C6D3}
+.dd-v{font-family:var(--font-body);font-size:clamp(.8rem,1vw,.95rem);line-height:1.45;color:#D8E0E9}
+body.presenter-mode .detail .dd .dd-hint, .dd .dd-hint{text-align:center !important;font-size:.82rem;color:#8FA3B8}
+.dd.has-hot .dd-tok, .dd.has-hot .dd-tile{opacity:.45}
+.dd .dd-tok.hot{opacity:1;background:var(--c);color:#12243a}
+.dd .dd-tile.hot{opacity:1;background:color-mix(in srgb, var(--c) 16%, rgba(255,255,255,.06));transform:translateY(-3px);box-shadow:0 10px 24px -10px rgba(0,0,0,.6), 0 0 0 1.5px var(--c)}
+@media (max-width:640px){.dd-tile{flex:0 0 calc(50% - 6px)}.dd-string{font-size:1.15rem}}
+@media (prefers-reduced-motion: reduce){.dd-tile, .dd-tok{transition:none}.dd .dd-tile.hot{transform:none}}
+</style>
 </head>
 <body class="presenter-mode">
 <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
@@ -273,12 +293,8 @@ body.presenter-mode .view.active .detail.pm-step-notitle{padding-top:60px !impor
 <div class="decoder-rows" id="decoderRows"></div>
 </div>
 <div class="section-bar" style="margin-top:8px;"><span class="dot"></span><span class="lbl">Reading the Description Instead</span></div>
-<div class="card-grid">
-<div class="card"><h3>M8 X 40</h3><p class="teaser">In a shoulder screw description, the size is <b>shoulder diameter &times; shoulder length</b> &mdash; &Oslash;8 mm by 40 mm. The thread is smaller: <b>M6</b>.</p></div>
-<div class="card"><h3>SPEC SOC SHLDR SCR</h3><p class="teaser">&ldquo;Special&rdquo; socket shoulder screw: socket head, but built to a customer drawing rather than a catalog standard.</p></div>
-<div class="card"><h3>S/S</h3><p class="teaser">Stainless steel &mdash; 18-8 (A2), per the print and item specification.</p></div>
-<div class="card"><h3>PRT</h3><p class="teaser">Per print. The extended description names the print: <b>250001230 REV B</b>.</p></div>
-</div>
+<div class="dd" role="group" aria-label="The description M8 X 40 SPEC SOC SHLDR SCR S/S PRT, broken into its 7 parts"><div class="dd-string" aria-hidden="true"><span class="dd-tok" data-i="0" style="--c:#F0913A">M8</span><span class="dd-tok" data-i="1" style="--c:#F2C14E">X 40</span><span class="dd-tok" data-i="2" style="--c:#7BC47F">SPEC</span><span class="dd-tok" data-i="3" style="--c:#4FB3BF">SOC</span><span class="dd-tok" data-i="4" style="--c:#6FA8DC">SHLDR SCR</span><span class="dd-tok" data-i="5" style="--c:#B58CE0">S/S</span><span class="dd-tok" data-i="6" style="--c:#E5737F">PRT</span></div><div class="dd-grid"><div class="dd-tile" data-i="0" tabindex="0" style="--c:#F0913A"><span class="dd-num">1</span><span class="dd-code">M8</span><span class="dd-k">Shoulder Diameter</span><span class="dd-v">&Oslash;8 mm shoulder. The thread is smaller: <b>M6</b>.</span></div><div class="dd-tile" data-i="1" tabindex="0" style="--c:#F2C14E"><span class="dd-num">2</span><span class="dd-code">X 40</span><span class="dd-k">Shoulder Length</span><span class="dd-v">40 mm shoulder length.</span></div><div class="dd-tile" data-i="2" tabindex="0" style="--c:#7BC47F"><span class="dd-num">3</span><span class="dd-code">SPEC</span><span class="dd-k">Special</span><span class="dd-v">Built to a customer drawing rather than a catalog standard.</span></div><div class="dd-tile" data-i="3" tabindex="0" style="--c:#4FB3BF"><span class="dd-num">4</span><span class="dd-code">SOC</span><span class="dd-k">Drive</span><span class="dd-v">Hex socket in the head.</span></div><div class="dd-tile" data-i="4" tabindex="0" style="--c:#6FA8DC"><span class="dd-num">5</span><span class="dd-code">SHLDR SCR</span><span class="dd-k">Part Type</span><span class="dd-v">Shoulder screw &mdash; the smooth shoulder is what a part pivots, slides or rotates on.</span></div><div class="dd-tile" data-i="5" tabindex="0" style="--c:#B58CE0"><span class="dd-num">6</span><span class="dd-code">S/S</span><span class="dd-k">Material</span><span class="dd-v">Stainless steel &mdash; 18-8 (A2), per the print and item specification.</span></div><div class="dd-tile" data-i="6" tabindex="0" style="--c:#E5737F"><span class="dd-num">7</span><span class="dd-code">PRT</span><span class="dd-k">Per Print</span><span class="dd-v">Made to print <b>250001230 REV B</b>, named in the extended description.</span></div></div><div class="dd-hint">Hover a tile, or a piece of the description, to match them up.</div></div>
+
 <p class="lede">Want the full dimensions behind that description? See <button class="inline-link" data-sbs-action="nav" data-target="t3">Topic T3, Shoulder &amp; Thread Type</button>.</p>
 </div>
 <div class="prevnext"><button class="nav-link prev" data-sbs-action="nav" data-target="intro"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15,6 8,12 15,18"/></svg><span class="navtext"><span class="k">Previous</span><span class="navtitle">Reading a Part Number</span></span></button><button class="nav-link next" data-sbs-action="nav" data-target="t3"><span class="navtext" style="text-align:right;"><span class="k">Next</span><span class="navtitle">Shoulder &amp; Thread Type</span></span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,6 16,12 9,18"/></svg></button></div>
@@ -1700,6 +1716,13 @@ showView(location.hash.replace('#','') || 'hero');
 </script>
 <script>
 document.addEventListener('mouseover',function(e){var p=e.target.closest&&e.target.closest('.pin');if(!p||p.classList.contains('open'))return;var n=p.getAttribute('data-n'),st=p.closest('.pin-stage');if(!st)return;st.querySelectorAll('.pin,.pin-bubble').forEach(function(x){x.classList.toggle('open',x.getAttribute('data-n')===n);});});
+</script>
+<script>
+(function(){document.querySelectorAll('.dd').forEach(function(dd){
+function set(i){dd.classList.toggle('has-hot', i!==null);dd.querySelectorAll('[data-i]').forEach(function(el){el.classList.toggle('hot', i!==null && el.getAttribute('data-i')===i);});}
+dd.querySelectorAll('[data-i]').forEach(function(el){var i=el.getAttribute('data-i');
+el.addEventListener('mouseenter',function(){set(i);});el.addEventListener('mouseleave',function(){set(null);});
+el.addEventListener('focus',function(){set(i);});el.addEventListener('blur',function(){set(null);});});});})();
 </script>
 </body>
 </html>
